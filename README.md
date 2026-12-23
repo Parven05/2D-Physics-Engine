@@ -1,6 +1,6 @@
 # 2D Physics Engine
 
-[![AI-DECLARATION: auto](https://img.shields.io/badge/䷼%20AI--DECLARATION-auto-ede9fe?labelColor=ede9fe)](https://ai-declaration.md)
+[![AI-DECLARATION: assist](https://img.shields.io/badge/䷼%20AI--DECLARATION-assist-fef9c3?labelColor=fef9c3)](https://ai-declaration.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A simple 2D physics sandbox written in C++17 using SFML and Dear ImGui. Built as an educational project to explore how physics engines work by implementing motion, vector mathematics, and collision response from scratch.
