@@ -4,22 +4,61 @@
 
 ## Requirements
 
-- Windows and Visual Studio 2022.
-- Desktop development with C++ workload, MSVC v143 toolset and Windows SDK.
-- C++17 (already configured for x64).
+- Windows and Visual Studio 2022 with the **Desktop development with C++** workload, MSVC v143 and a Windows SDK.
+- Git and a network connection.
+- [vcpkg](https://github.com/microsoft/vcpkg) for SFML dependencies.
 
-The repository includes the SFML 2.6.1 headers and libraries in [Dependencies/SFML](../Dependencies/SFML) and the Dear ImGui and ImGui-SFML source files in [2D-Physics-Engine/imgui](../2D-Physics-Engine/imgui).
+The project includes Dear ImGui and ImGui-SFML source files. Its original project configuration also references bundled static SFML 2.6.1 libraries.
 
 ## Build and run
 
-1. Open [2D-Physics-Engine.sln](../2D-Physics-Engine.sln) in Visual Studio.
-2. Select **Debug** and **x64** from the toolbar.
-3. Press **Ctrl+Shift+B** to build the solution.
-4. Press **F5** to run with the debugger or **Ctrl+F5** to run without it.
+### Set up vcpkg
 
-The application opens an 800 × 800 window with two small moving circles and a **Dynamic Controller** panel.
+If vcpkg is already installed and available on PATH, run `vcpkg integrate install` once if needed. Otherwise, in PowerShell, choose a directory outside the project and run:
 
-For an optimized build, choose **Release | x64**.
+```powershell
+git clone https://github.com/microsoft/vcpkg.git
+cd vcpkg
+.\bootstrap-vcpkg.bat
+.\vcpkg.exe integrate install
+$env:Path = "$PWD;$env:Path"
+```
+
+The PATH assignment applies to this PowerShell session. Visual Studio's user-wide integration only needs to be enabled once per vcpkg installation.
+
+### Restore dependencies
+
+Open the project's root directory in the same PowerShell session. Create a local project manifest and add the dependency. Run the manifest creation command only once.
+
+```powershell
+vcpkg new --application
+vcpkg add port sfml
+```
+
+Use SFML 2.6.1 because the source targets the SFML 2 API. In the generated `vcpkg.json`, keep the dependencies and add this version override. Retain the generated `vcpkg-configuration.json` for the baseline.
+
+```json
+{
+  "dependencies": ["sfml"],
+  "overrides": [
+    { "name": "sfml", "version": "2.6.1" }
+  ]
+}
+```
+
+### Build in Visual Studio
+
+1. Open [2D-Physics-Engine.sln](../2D-Physics-Engine.sln).
+2. Select **Debug | x64** or **Release | x64**.
+3. Open the C++ project's properties. Select **All Configurations** and **x64**, then under **vcpkg** set **Use Vcpkg Manifest** to **Yes** and the triplet to `x64-windows`. Keep automatic linking enabled.
+4. For both x64 configurations, remove the old `Dependencies/SFML` include and library directory entries, the explicit SFML and bundled dependency library entries, and the `SFML_STATIC` preprocessor definition. Preserve the ImGui include path, inherited settings and `opengl32.lib` required by ImGui-SFML.
+5. Build with **Ctrl+Shift+B** and run with **F5**.
+
+Visual Studio uses vcpkg to restore, include and link the package and copy required runtime DLLs. See [Microsoft's MSBuild integration guide](https://learn.microsoft.com/en-us/vcpkg/users/buildsystems/msbuild-integration/) for details.
+
+## First run
+
+The application opens an 800 × 800 window showing moving circles and the **Dynamic Controller** panel.
 
 ## Simulation controls
 
@@ -36,15 +75,12 @@ For an optimized build, choose **Release | x64**.
 
 Positive horizontal gravity moves circles right, and positive vertical gravity moves circles down. Try changing gravity Y, then lowering restitution to observe how circle collisions change.
 
-## Build troubleshooting
+## Troubleshooting
 
-- Use x64. The Win32 configurations include machine-specific paths.
-- If SFML or ImGui headers cannot be found, open the solution from its original directory and check that the bundled folders are present. The x64 include paths are based on the solution directory.
-- If the linker cannot find an SFML library, verify that the library directory points to `Dependencies/SFML/lib`. Debug and Release use different static library names.
-- If the v143 toolset or Windows SDK is missing, install it using the Visual Studio Installer.
+| Problem | Check |
+| --- | --- |
+| Dependency headers cannot be found | Verify vcpkg integration, manifest mode and the x64 triplet. |
+| Library or runtime errors | Check the vcpkg build output and ensure automatic linking and app-local DLL deployment are enabled. |
+| Compiler or API errors | Verify the toolset and SFML 2.6.1 override. |
 
-The project settings use static SFML libraries and define `SFML_STATIC` for x64.
-
-## Next steps
-
-Read [Architecture](architecture.md) to follow the engine from its entry point to each simulation frame.
+Continue with the [architecture guide](architecture.md).
