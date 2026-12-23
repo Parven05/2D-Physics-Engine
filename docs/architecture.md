@@ -53,3 +53,9 @@ ImGui is shut down when the game loop ends.
 During `Simulate()`, each circle is moved, checked against the window, and then checked against every other circle. The solver modifies colliding circles immediately. Drawing takes place separately through `DrawBalls()`, which uses a reusable SFML circle shape and places its origin at the center.
 
 For a deeper look at motion and the collision solver, continue with [Motion and vectors](motion-and-vectors.md) and [Collisions](collisions.md).
+
+## Current limitations
+
+Mass is assigned during movement instead of object construction, allowing collision checks to encounter a newly spawned object before its mass has been set. Simulation updates also interleave motion and collision handling, which makes results depend on traversal order. Drawing generates a new random color for each circle every frame, causing flicker.
+
+See [motion and vectors](motion-and-vectors.md) for integration behavior and [collision handling](collisions.md) for numerical and performance limitations.

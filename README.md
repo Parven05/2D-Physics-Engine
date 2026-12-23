@@ -29,16 +29,9 @@ Follow the [setup guide](docs/getting-started.md) for detailed instructions.
 | Guide | Description |
 | --- | --- |
 | [Getting started](docs/getting-started.md) | Setup, build and simulation controls |
-| [Architecture](docs/architecture.md) | Components and simulation loop |
+| [Architecture](docs/architecture.md) | Components, simulation loop and current limitations |
 | [Motion and vectors](docs/motion-and-vectors.md) | Coordinates, integration, gravity and damping |
-| [Collision detection and response](docs/collisions.md) | Circle collisions, restitution and overlap correction |
-
-## Limitations
-
-- **Physics accuracy.** Gravity is scaled by mass and damping only affects positive velocity components. See [Motion and vectors](docs/motion-and-vectors.md).
-- **Collision handling.** Circle pairs are checked twice per frame, even while moving apart. Collision responses can depend on traversal order. See [Collision detection and response](docs/collisions.md).
-- **Scalability.** All-pairs collision checks grow quadratically, making the upper ball-count setting expensive.
-- **Stability.** Variable time steps and discrete collision detection can miss fast-moving objects. Circle colors are randomized on every draw, causing flicker.
+| [Collision detection and response](docs/collisions.md) | Circle collisions, restitution, overlap correction and performance |
 
 ## AI declaration
 
