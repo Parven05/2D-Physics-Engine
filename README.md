@@ -1,6 +1,7 @@
 # 2D Physics Engine
 
 [![AI-DECLARATION: assist](https://img.shields.io/badge/䷼%20AI--DECLARATION-assist-fef9c3?labelColor=fef9c3)](https://ai-declaration.md)
+[![Maintenance: inactive](https://img.shields.io/badge/maintenance-inactive-orange)](#project-status)
 
 A 2D physics sandbox written in C++17 using SFML and Dear ImGui. It explores motion, vector mathematics and collision response through a custom physics implementation.
 
@@ -32,6 +33,10 @@ Follow the [setup guide](docs/getting-started.md) for detailed instructions.
 | [Architecture](docs/architecture.md) | Components, simulation loop and current limitations |
 | [Motion and vectors](docs/motion-and-vectors.md) | Coordinates, integration, gravity and damping |
 | [Collision detection and response](docs/collisions.md) | Circle collisions, restitution, overlap correction and performance |
+
+## Project status
+
+Active development and maintenance have ended. The source code and documentation remain available for learning and reference. Feel free to fork and improve the project under its license.
 
 ## AI declaration
 
