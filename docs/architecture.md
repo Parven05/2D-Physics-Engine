@@ -56,6 +56,6 @@ For a deeper look at motion and the collision solver, continue with [Motion and 
 
 ## Current limitations
 
-Mass is assigned during movement instead of object construction, allowing collision checks to encounter a newly spawned object before its mass has been set. Simulation updates also interleave motion and collision handling, which makes results depend on traversal order. Drawing generates a new random color for each circle every frame, causing flicker.
+Mass is assigned during movement instead of object construction. This allows collision checks to encounter a newly spawned object before its mass has been set. Simulation updates also interleave motion and collision handling, which makes results depend on traversal order. Drawing generates a new random color for each circle every frame, causing flicker.
 
 See [motion and vectors](motion-and-vectors.md) for integration behavior and [collision handling](collisions.md) for numerical and performance limitations.

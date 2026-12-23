@@ -24,18 +24,18 @@ cd vcpkg
 $env:Path = "$PWD;$env:Path"
 ```
 
-The PATH assignment applies to this PowerShell session. Visual Studio's user-wide integration only needs to be enabled once per vcpkg installation.
+The PATH assignment applies to this PowerShell session. You only need to enable Visual Studio's user-wide integration once per vcpkg installation.
 
 ### Restore dependencies
 
-Open the project's root directory in the same PowerShell session. Create a local project manifest and add the dependency. Run the manifest creation command only once.
+Open the project's root directory in the same PowerShell session. Create a local project manifest and add the dependency. Run the command to create the manifest only once.
 
 ```powershell
 vcpkg new --application
 vcpkg add port sfml
 ```
 
-Use SFML 2.6.1 because the source targets the SFML 2 API. In the generated `vcpkg.json`, keep the dependencies and add this version override. Retain the generated `vcpkg-configuration.json` for the baseline.
+Use SFML 2.6.1 because the source uses the SFML 2 API. In the generated `vcpkg.json`, keep the dependencies and add this version override. Keep the generated `vcpkg-configuration.json` for the baseline.
 
 ```json
 {
@@ -50,7 +50,7 @@ Use SFML 2.6.1 because the source targets the SFML 2 API. In the generated `vcpk
 
 1. Open [2D-Physics-Engine.sln](../2D-Physics-Engine.sln).
 2. Select **Debug | x64** or **Release | x64**.
-3. Open the C++ project's properties. Select **All Configurations** and **x64**, then under **vcpkg** set **Use Vcpkg Manifest** to **Yes** and the triplet to `x64-windows`. Keep automatic linking enabled.
+3. Open the C++ project's properties. Select **All Configurations** and **x64**. Then, under **vcpkg**, set **Use Vcpkg Manifest** to **Yes** and the triplet to `x64-windows`. Keep automatic linking enabled.
 4. For both x64 configurations, remove the old `Dependencies/SFML` include and library directory entries, the explicit SFML and bundled dependency library entries, and the `SFML_STATIC` preprocessor definition. Preserve the ImGui include path, inherited settings and `opengl32.lib` required by ImGui-SFML.
 5. Build with **Ctrl+Shift+B** and run with **F5**.
 
@@ -73,7 +73,7 @@ The application opens an 800 × 800 window showing moving circles and the **Dyna
 | Total Balls | Selects a new circle count from 2 to 10,000. |
 | Reset Simulation | Recreates the circles with random positions and velocities using the selected count and the existing simulation settings. |
 
-Positive horizontal gravity moves circles right, and positive vertical gravity moves circles down. Try changing gravity Y, then lowering restitution to observe how circle collisions change.
+Positive horizontal gravity makes circles move to the right. Positive vertical gravity makes circles move down. Try changing gravity Y and lowering restitution to see how circle collisions change.
 
 ## Troubleshooting
 

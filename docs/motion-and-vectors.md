@@ -30,7 +30,7 @@ For example, a circle at (100, 80) with velocity (50, 0) moves to the right by a
 | `DotProduct(v)` | Returns x × v.x + y × v.y. |
 | `Normalize()` | Returns a unit vector in the same direction, or zero for a zero vector. |
 
-The arithmetic methods update the receiving object and return the result. `Normalize()`, `DotProduct()` and `Magnitude()` leave it intact.
+The arithmetic methods update the receiving object and return the result. `Normalize()`, `DotProduct()`, and `Magnitude()` do not change it.
 
 ## Delta time
 
@@ -42,7 +42,7 @@ For velocity (120, 0) and `dt = 1 / 60`, the horizontal displacement is 2 pixels
 
 [Shape::Move(dt)](../2D-Physics-Engine/shape.cpp) advances a body in three steps.
 
-1. Assign the body's mass to 5 and calculate a force from the shared gravity vector.
+1. Set the body's mass to 5 and calculate a force using the shared gravity vector.
 2. Update velocity using that force and advance the position using the updated velocity.
 3. Apply damping to each positive velocity component.
 
@@ -60,7 +60,7 @@ The implementation uses the gravity-derived force directly in the velocity updat
 
 ## Shared settings
 
-All `Shape` instances share the static damping, gravity and restitution settings. The ImGui sliders update these directly. The initial values are zero gravity, zero damping and restitution of 1.
+All `Shape` instances share the static damping, gravity, and restitution settings. The ImGui sliders directly update these settings. The initial values are zero gravity, zero damping, and restitution of 1.
 
 Damping in the current implementation subtracts `damping × dt` from positive velocity components and clamps them at zero. Negative velocity components receive no damping.
 

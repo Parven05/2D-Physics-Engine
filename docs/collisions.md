@@ -64,6 +64,6 @@ Other implementation details to keep in mind when revisiting the solver are
 - Motion and collision processing are interleaved for individual balls, so the order of circles can affect the result.
 - Mass is initialized during `Move()`. In the first frame after spawning, an overlapping circle may be encountered before its mass has been assigned.
 - Circle collisions are detected at frame positions. Fast-moving circles can pass through each other between frames.
-- The response is applied whenever circles overlap, including cases where their velocities already point away from each other.
+- The response is applied whenever circles overlap, even if their velocities already point away from each other.
 
 These details identify useful areas for future work when experimenting with a more advanced simulation.
