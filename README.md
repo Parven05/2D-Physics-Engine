@@ -1,41 +1,42 @@
 # 2D Physics Engine
 
 [![AI-DECLARATION: assist](https://img.shields.io/badge/䷼%20AI--DECLARATION-assist-fef9c3?labelColor=fef9c3)](https://ai-declaration.md)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-A simple 2D physics sandbox written in C++17 using SFML and Dear ImGui. Built as an educational project to explore how physics engines work by implementing motion, vector mathematics, and collision response from scratch.
+A 2D physics sandbox written in C++17 using SFML and Dear ImGui. It explores motion, vector mathematics and collision response through a custom physics implementation.
 
-![Simulation demo](https://github.com/Parven05/2D-Physics-Engine-SFML/assets/101796812/fb1fe3ab-006e-4425-ae8c-cccd8e03defa)
+![Simulation preview](https://github.com/Parven05/2D-Physics-Engine-SFML/assets/101796812/fb1fe3ab-006e-4425-ae8c-cccd8e03defa)
 
 ## Features
 
-- Circle motion with configurable gravity and damping.
-- Circle-to-circle and window boundary collisions.
-- Adjustable collision restitution.
-- Real-time simulation controls and an FPS display.
-- A custom 2D vector implementation.
+- Circle motion with configurable gravity and damping
+- Circle-to-circle and window boundary collisions
+- Adjustable collision restitution
+- Real-time simulation controls and FPS display
+- Custom 2D vector implementation
 
 ## Getting started
 
-1. Open [2D-Physics-Engine.sln](2D-Physics-Engine.sln) in Visual Studio 2022 with the **Desktop development with C++** workload installed.
-2. Select **Debug | x64** from the configuration toolbar.
-3. Build and run the solution with **F5**.
+Requires Visual Studio 2022 with the **Desktop development with C++** workload. SFML 2.6.1 and the ImGui integration are included.
 
-SFML 2.6.1 and the ImGui integration are included in the repository. See the [setup guide](docs/getting-started.md) for build details and troubleshooting.
+1. Open [2D-Physics-Engine.sln](2D-Physics-Engine.sln).
+2. Select **Debug | x64**.
+3. Build and run with **F5**.
+
+Follow the [setup guide](docs/getting-started.md) for detailed instructions.
 
 ## Documentation
 
-| Guide | Covers |
+| Guide | Description |
 | --- | --- |
-| [Getting started](docs/getting-started.md) | Setup, build configuration and simulation controls |
-| [Architecture](docs/architecture.md) | Source files, responsibilities and the simulation loop |
-| [Motion and vectors](docs/motion-and-vectors.md) | Coordinates, delta time, integration, gravity and damping |
-| [Collision detection and response](docs/collisions.md) | Circle and boundary collisions, restitution and overlap correction |
+| [Getting started](docs/getting-started.md) | Setup, build and simulation controls |
+| [Architecture](docs/architecture.md) | Components and simulation loop |
+| [Motion and vectors](docs/motion-and-vectors.md) | Coordinates, integration, gravity and damping |
+| [Collision detection and response](docs/collisions.md) | Circle collisions, restitution and overlap correction |
 
 ## AI declaration
 
-The engine was developed without AI assistance. AI was used to prepare this documentation update. See [AI-DECLARATION.md](AI-DECLARATION.md) for details.
+The project was developed without AI assistance. AI was used only for documentation. See the [AI declaration](AI-DECLARATION.md) for details.
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Licensed under the [MIT License](LICENSE).
