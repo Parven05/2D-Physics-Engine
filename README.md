@@ -8,4 +8,4 @@ I built this C++ sandbox to see how gravity, damping, and bounce affect collisio
 
 I wrote the original code by hand without AI. [AI use](AI-DECLARATION.md) was limited to documentation.
 
-Archived · [MIT](LICENSE)
+<sub>Archived · [MIT](LICENSE)</sub>
