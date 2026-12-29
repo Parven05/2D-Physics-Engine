@@ -74,11 +74,3 @@ The application opens an 800 × 800 window showing moving circles and the **Dyna
 | Reset Simulation | Recreates the circles with random positions and velocities using the selected count and the existing simulation settings. |
 
 Positive horizontal gravity makes circles move to the right. Positive vertical gravity makes circles move down. Try changing gravity Y and lowering restitution to see how circle collisions change.
-
-## Troubleshooting
-
-| Problem | Check |
-| --- | --- |
-| Dependency headers cannot be found | Verify vcpkg integration, manifest mode and the x64 triplet. |
-| Library or runtime errors | Check the vcpkg build output and ensure automatic linking and app-local DLL deployment are enabled. |
-| Compiler or API errors | Verify the toolset and SFML 2.6.1 override. |
